@@ -10,7 +10,7 @@ IAD-7: Repository Pattern + MongoDB
 from abc import ABC, abstractmethod
 from typing import Optional
 
-from domain.entities.project import Project
+from src.domain.entities.project import Project
 
 
 class IProjectRepository(ABC):

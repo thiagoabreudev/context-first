@@ -10,7 +10,7 @@ IAD-7: Repository Pattern + MongoDB
 from abc import ABC, abstractmethod
 from typing import Optional
 
-from domain.entities.demand import Demand
+from src.domain.entities.demand import Demand
 
 
 class IDemandRepository(ABC):

@@ -10,7 +10,7 @@ IAD-7: Repository Pattern + MongoDB
 from abc import ABC, abstractmethod
 from typing import Optional
 
-from domain.entities.metaspec import Metaspec
+from src.domain.entities.metaspec import Metaspec
 
 
 class IMetaspecRepository(ABC):
