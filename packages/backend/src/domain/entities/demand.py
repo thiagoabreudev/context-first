@@ -26,6 +26,7 @@ class Demand:
         project_id: ID do projeto ao qual pertence
         title: Título da demand
         description: Descrição detalhada
+        owner_id: ID do usuário dono da demand
         status: Status atual no workflow
         context_budget: Orçamento de contexto específico da demand
         created_at: Data/hora de criação
@@ -36,6 +37,7 @@ class Demand:
     project_id: str
     title: str
     description: str
+    owner_id: str
     status: DemandStatus = DemandStatus.DRAFT
     context_budget: Optional[ContextBudget] = None
     created_at: datetime = field(default_factory=datetime.utcnow)
@@ -49,6 +51,8 @@ class Demand:
             raise ValueError("project_id cannot be empty")
         if not self.title or not self.title.strip():
             raise ValueError("title cannot be empty")
+        if not self.owner_id:
+            raise ValueError("owner_id cannot be empty")
 
     def can_transition_to(self, new_status: DemandStatus) -> bool:
         """
@@ -82,7 +86,7 @@ class Demand:
 
         if not self.can_transition_to(new_status):
             raise InvalidStatusTransitionError(
-                f"Cannot transition from {self.status.value} to {new_status.value}"
+                self.status.value, new_status.value
             )
 
         self.status = new_status
