@@ -11,10 +11,10 @@ from typing import Optional
 
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
-from application.interfaces.i_demand_repository import IDemandRepository
-from domain.entities.demand import Demand
-from domain.value_objects.context_budget import ContextBudget
-from domain.value_objects.demand_status import DemandStatus
+from src.application.interfaces.i_demand_repository import IDemandRepository
+from src.domain.entities.demand import Demand
+from src.domain.value_objects.context_budget import ContextBudget
+from src.domain.value_objects.demand_status import DemandStatus
 
 
 class MongoDemandRepository(IDemandRepository):

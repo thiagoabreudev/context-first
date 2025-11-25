@@ -11,8 +11,8 @@ from typing import Optional
 
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
-from application.interfaces.i_metaspec_repository import IMetaspecRepository
-from domain.entities.metaspec import Metaspec, MetaspecType
+from src.application.interfaces.i_metaspec_repository import IMetaspecRepository
+from src.domain.entities.metaspec import Metaspec, MetaspecType
 
 
 class MongoMetaspecRepository(IMetaspecRepository):
