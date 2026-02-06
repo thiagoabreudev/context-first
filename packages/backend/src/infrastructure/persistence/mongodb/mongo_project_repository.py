@@ -11,9 +11,9 @@ from typing import Optional
 
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
-from application.interfaces.i_project_repository import IProjectRepository
-from domain.entities.project import Project
-from domain.value_objects.context_budget import ContextBudget
+from src.application.interfaces.i_project_repository import IProjectRepository
+from src.domain.entities.project import Project
+from src.domain.value_objects.context_budget import ContextBudget
 
 
 class MongoProjectRepository(IProjectRepository):

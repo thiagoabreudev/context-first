@@ -7,6 +7,7 @@ Dependency Injection configuration for Use Cases and Repositories.
 from typing import Annotated
 
 from fastapi import Depends, Header, HTTPException, status
+from motor.motor_asyncio import AsyncIOMotorDatabase
 
 # Use Cases
 from src.application.use_cases.create_project_use_case import CreateProjectUseCase
@@ -21,79 +22,35 @@ from src.application.use_cases.transition_demand_status_use_case import (
 )
 from src.application.use_cases.delete_demand_use_case import DeleteDemandUseCase
 
-# Repository Interfaces (mock implementations for now - will be MongoDB in IAD-4)
+# Repository Interfaces
 from src.application.interfaces.i_project_repository import IProjectRepository
 from src.application.interfaces.i_demand_repository import IDemandRepository
 
-
-# === Mock Repository Implementations (temporary until IAD-4) ===
-
-
-class MockProjectRepository(IProjectRepository):
-    """Mock implementation for testing without MongoDB"""
-
-    def __init__(self):
-        self._storage = {}
-
-    async def create(self, project):
-        self._storage[project.id] = project
-        return project
-
-    async def get_by_id(self, project_id: str):
-        return self._storage.get(project_id)
-
-    async def get_by_owner(self, owner_id: str):
-        return [p for p in self._storage.values() if p.owner_id == owner_id]
-
-    async def update(self, project):
-        if project.id in self._storage:
-            self._storage[project.id] = project
-            return project
-        return None
-
-    async def delete(self, project_id: str):
-        if project_id in self._storage:
-            del self._storage[project_id]
-
-
-class MockDemandRepository(IDemandRepository):
-    """Mock implementation for testing without MongoDB"""
-
-    def __init__(self):
-        self._storage = {}
-
-    async def create(self, demand):
-        self._storage[demand.id] = demand
-        return demand
-
-    async def get_by_id(self, demand_id: str):
-        return self._storage.get(demand_id)
-
-    async def get_by_project(self, project_id: str):
-        return [d for d in self._storage.values() if d.project_id == project_id]
-
-    async def update(self, demand):
-        if demand.id in self._storage:
-            self._storage[demand.id] = demand
-            return demand
-        return None
-
-    async def delete(self, demand_id: str):
-        if demand_id in self._storage:
-            del self._storage[demand_id]
+# MongoDB Repository Implementations
+from src.infrastructure.persistence.mongodb.mongo_project_repository import (
+    MongoProjectRepository,
+)
+from src.infrastructure.persistence.mongodb.mongo_demand_repository import (
+    MongoDemandRepository,
+)
+from src.infrastructure.config.database import get_database
 
 
 # === Dependency Injection Providers ===
 
 
-def get_project_repository() -> IProjectRepository:
+def get_project_repository(
+    db: Annotated[AsyncIOMotorDatabase, Depends(get_database)]
+) -> IProjectRepository:
     """Provide Project Repository instance"""
-    return MockProjectRepository()
+    return MongoProjectRepository(db)
 
 
-def get_demand_repository() -> IDemandRepository:
+def get_demand_repository(
+    db: Annotated[AsyncIOMotorDatabase, Depends(get_database)]
+) -> IDemandRepository:
     """Provide Demand Repository instance"""
-    return MockDemandRepository()
+    return MongoDemandRepository(db)
 
 
 # === Use Case Dependencies ===

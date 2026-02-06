@@ -11,8 +11,8 @@ from typing import Optional
 
 from motor.motor_asyncio import AsyncIOMotorDatabase
 
-from application.interfaces.i_checkpoint_repository import ICheckpointRepository
-from domain.entities.checkpoint import Checkpoint
+from src.application.interfaces.i_checkpoint_repository import ICheckpointRepository
+from src.domain.entities.checkpoint import Checkpoint
 
 
 class MongoCheckpointRepository(ICheckpointRepository):
